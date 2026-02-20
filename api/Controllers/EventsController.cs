@@ -72,8 +72,22 @@ public class EventsController : ControllerBase
     };
 
     // GET api/events
-
+    [HttpGet]
+    public IActionResult GetEvents()
+    {
+        return Ok(_events);
+    }
 
     // GET api/events/{id}
+    [HttpGet("{id}")]
+    public IActionResult GetEvent(int id)
+    {
+        var eventItem = _events.FirstOrDefault(e => e.Id == id);
+        if (eventItem == null)
+        {
+            return NotFound();
+        }
+        return Ok(eventItem);
+    }
 
 }
